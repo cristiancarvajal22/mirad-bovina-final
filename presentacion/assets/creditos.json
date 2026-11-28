@@ -1,0 +1,15 @@
+{
+  "portada": {
+    "file": "portada.png",
+    "method": "Herramienta integrada image_gen; imagen ilustrativa, no dato de entrenamiento",
+    "prompt": "Fotografia editorial ilustrativa de un bovino marron y blanco sano en un prado verde de altura, estribaciones andinas, luz de manana. Bovino en mitad derecha, espacio verde oscuro a izquierda. Anatomia realista, sin texto, logos, lesiones, cajas ni interfaz. Paleta bosque, salvia y ocre."
+  },
+  "localizacion": {
+    "file": "localizacion.jpg",
+    "source": "https://universe.roboflow.com/it22368348-disanayake-r-g-o-s/lsd-nodule-detection/dataset/1",
+    "declared_license": "CC BY 4.0",
+    "use": "Fotografia real de validacion; cajas predichas por el detector entrenado."
+  },
+  "matrix": "Figura propia derivada de classifier-test/evaluation.json",
+  "font": "Manrope, SIL Open Font License 1.1; texto de licencia en OFL.txt"
+}
