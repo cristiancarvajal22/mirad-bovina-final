@@ -6,8 +6,10 @@
     <meta name="theme-color" content="#112e28" />
     <title>Mirada Bovina · Presentación del proyecto</title>
     <link rel="stylesheet" href="estilos.css" />
+    <link rel="stylesheet" href="mejoras.css" />
     <script src="datos.js" defer></script>
     <script src="presentacion.js" defer></script>
+    <script src="mejoras.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#escenario">Ir a la presentación</a>
@@ -60,85 +62,283 @@
 
       <section
         class="slide"
-        id="problema"
-        data-title="El problema"
-        data-notes="El ojo rosado y las lesiones cutáneas compatibles con LSD son tareas visuales diferentes. Una clasificación asigna una categoría global; la detección devuelve ubicaciones. El sistema es un apoyo académico y las etiquetas disponibles no constituyen confirmación clínica. Fuentes de contexto: WOAH, Lumpy skin disease; Sheppard, 2024, Pinkeye in cattle, Texas A&M TVMDL."
+        id="aplicacion"
+        data-title="La aplicación y su propósito"
+        data-notes="Introducir primero el producto. Mirada Bovina es un prototipo académico que procesa fotos de ojos y piel. Su objetivo es apoyar la observación inicial y operar con modelos locales, sin servidor de inferencia. Ojo rosado y LSD son categorías del dataset, no confirmaciones clínicas. La conectividad no es necesaria durante la inferencia local. Fuentes: código Android, manifiesto del APK e informe del proyecto."
       >
-        <div class="split">
+        <div class="split intro-split">
           <div>
-            <p class="eyebrow reveal">01 / EL PROBLEMA</p>
-          <h2 class="reveal">Clasificación<br />y localización</h2>
+            <p class="eyebrow reveal">01 / LA APLICACIÓN</p>
+            <h2 class="reveal">Mirada Bovina<br />en el campo</h2>
             <p class="lead reveal">
-              Reconocer una fotografía no basta para señalar dónde aparece un
-              bulto.
+              Una aplicación Android que analiza fotografías de los ojos y la
+              piel del ganado.
+            </p>
+            <p class="intro-reason reveal">
+              Busca facilitar la observación inicial con fotografías, incluso
+              en lugares del campo con poca conectividad.
             </p>
           </div>
-          <div class="editorial-list">
-            <article class="reveal">
-              <span class="number">01</span>
-              <div>
-                <h3>Ojos</h3>
-                <p>Distinguir las categorías ojo sano y ojo rosado.</p>
-              </div>
-            </article>
-            <article class="reveal">
-              <span class="number">02</span>
-              <div>
-                <h3>Piel</h3>
-                <p>
-                  Clasificar la piel y proponer cajas sobre las lesiones
-                  detectadas.
-                </p>
-              </div>
-            </article>
-            <article class="reveal">
-              <span class="number">03</span>
-              <div>
-                <h3>Entorno rural</h3>
-                <p>
-                  Procesar la fotografía en el dispositivo, sin depender de un
-                  servidor.
-                </p>
-              </div>
-            </article>
+          <div class="purpose-layout reveal">
+            <div class="purpose-main">
+              <span>El motivo</span>
+              <h3>Observar una alteración<br />y ubicarla en la foto.</h3>
+            </div>
+            <div class="purpose-line">
+              <b>Ojos</b>
+              <p>Clasifica entre ojo sano y ojo rosado.</p>
+            </div>
+            <div class="purpose-line">
+              <b>Piel</b>
+              <p>
+                Clasifica la imagen y propone cajas sobre las lesiones
+                detectadas.
+              </p>
+            </div>
+            <div class="purpose-line">
+              <b>Sin internet</b>
+              <p>
+                Los modelos están dentro del APK; el análisis no depende de un
+                servidor.
+              </p>
+            </div>
           </div>
         </div>
         <p class="source">
-          Objetivo del proyecto. La fotografía y el modelo no sustituyen una
-          evaluación veterinaria.
+          Prototipo académico de apoyo visual. Las etiquetas del modelo no
+          sustituyen una evaluación veterinaria.
         </p>
       </section>
 
       <section
         class="slide"
-        id="arquitectura"
-        data-title="Las dos redes"
-        data-notes="MobileNetV3 Small se inicializó con ImageNet y se adaptó a cinco clases. YOLO11n se inicializó con COCO y se entrenó para lesion_lsd. Ambos modelos recibieron entrenamiento con los datos del proyecto. Se exportaron en FP32 con contratos NCHW a LiteRT. Fuentes: bovino/models.py, bovino/train_detector.py y bovino/export_models.py; Howard et al., 2019; documentación Ultralytics YOLO11."
+        id="recorrido"
+        data-title="Cómo se usa la aplicación"
+        data-notes="Recorrido de uso: seleccionar modo, tomar o elegir una fotografía, analizar y recibir categoría y cajas. La representación del teléfono es un esquema de interfaz, no una captura de una prueba física. La fotografía ocular y su categoría proceden del caso 00788174c2dba8390187 del conjunto de prueba; la etiqueta original y la predicción coinciden en OjoRosado. El ejemplo no demuestra validación clínica. La aplicación real no muestra las puntuaciones."
       >
-        <p class="eyebrow reveal">02 / ARQUITECTURA</p>
-        <h2 class="reveal">Dos redes con tareas distintas</h2>
-        <div class="network-comparison">
-          <article class="reveal">
-            <span class="technical">224 × 224 · RGB</span>
-            <h3>MobileNetV3<br />Small</h3>
-            <p>Una imagen entra.<br />Una de cinco clases sale.</p>
-            <div class="class-lines">
-              Piel sana · Piel con LSD<br />Ojo sano · Ojo rosado · No válido
+        <div class="split walkthrough-split">
+          <div>
+            <p class="eyebrow reveal">02 / RECORRIDO DE USO</p>
+            <h2 class="reveal">De la fotografía<br />al resultado</h2>
+            <div
+              class="app-steps reveal"
+              role="group"
+              aria-label="Etapas de uso de la aplicación"
+              data-no-swipe
+            >
+              <button data-app-step="0" aria-pressed="true">
+                <span>01</span>
+                <div>
+                  <b>Elegir Ojos o Piel</b
+                  ><small>La zona define qué se va a observar.</small>
+                </div>
+              </button>
+              <button data-app-step="1" aria-pressed="false">
+                <span>02</span>
+                <div>
+                  <b>Tomar o seleccionar una foto</b
+                  ><small>Cámara o galería del dispositivo.</small>
+                </div>
+              </button>
+              <button data-app-step="2" aria-pressed="false">
+                <span>03</span>
+                <div>
+                  <b>Analizar en el celular</b
+                  ><small>Los modelos procesan la fotografía.</small>
+                </div>
+              </button>
+              <button data-app-step="3" aria-pressed="false">
+                <span>04</span>
+                <div>
+                  <b>Ver la categoría y las cajas</b
+                  ><small>Las cajas corresponden al modo Piel.</small>
+                </div>
+              </button>
             </div>
-          </article>
-          <article class="reveal">
-            <span class="technical">640 × 640 · RGB</span>
-            <h3>YOLO11n</h3>
-            <p>Una imagen entra.<br />Cajas de lesiones salen.</p>
-            <div class="class-lines">
-              Una clase de objeto: <code>lesion_lsd</code><br />Coordenadas +
-              puntuación interna
+          </div>
+          <figure class="reveal phone-figure">
+            <div class="phone-scene">
+              <div class="phone-device" id="telefono-demo">
+                <div class="phone-edge"></div>
+                <div class="phone-screen">
+                  <span class="phone-brand">MIRADA BOVINA</span>
+                  <p class="phone-heading">Observar una fotografía</p>
+                  <div class="phone-modes">
+                    <span class="selected">Ojos</span><span>Piel</span>
+                  </div>
+                  <div class="phone-photo">
+                    <span>Selecciona una foto</span>
+                  </div>
+                  <div class="phone-processing">
+                    <i></i>Analizando en el dispositivo
+                  </div>
+                  <div class="phone-result">Ojo rosado</div>
+                  <span class="phone-local">Modelo local · Sin conexión</span>
+                </div>
+              </div>
             </div>
-          </article>
+            <figcaption>
+              Representación del flujo de la app con un ejemplo real del
+              dataset.
+            </figcaption>
+            <button class="text-button" id="repetir-app">
+              Repetir recorrido
+            </button>
+          </figure>
         </div>
         <p class="source">
-          Transferencia de aprendizaje: ImageNet para el clasificador y COCO
-          para el detector.
+          La interfaz real presenta una de cinco categorías. Este esquema no
+          realiza una nueva inferencia.
+        </p>
+      </section>
+
+      <section
+        class="slide"
+        id="red-clasificadora"
+        data-title="Cómo clasifica la red"
+        data-notes="MobileNetV3 Small transforma una entrada RGB 224x224 en cinco logits. Convoluciones aprenden patrones espaciales; la red combina características y la cabeza genera cinco salidas. Softmax convierte los logits en puntuaciones y argmax escoge la mayor. Las cuatro superficies 3D agrupan etapas conceptuales: no representan todas las capas de MobileNet ni activaciones medidas. Las puntuaciones corresponden a un caso real guardado en classifier-test/predictions.json; no son probabilidades clínicas calibradas."
+      >
+        <p class="eyebrow reveal">03 / CLASIFICACIÓN</p>
+        <h2 class="reveal">Cómo decide qué hay en la foto</h2>
+        <div class="classification-layout">
+          <div class="classification-copy reveal">
+            <p class="lead">
+              MobileNetV3 Small aprende patrones de la imagen y produce cinco
+              puntuaciones.
+            </p>
+            <div
+              class="stage-tabs"
+              role="group"
+              aria-label="Etapas de clasificación"
+              data-no-swipe
+            >
+              <button data-class-step="0">Foto</button
+              ><button data-class-step="1">Patrones</button
+              ><button data-class-step="2">Resumen</button
+              ><button data-class-step="3">Clase</button>
+            </div>
+            <div class="stage-explanation">
+              <span id="clasificador-etapa">Entrada RGB</span>
+              <p id="clasificador-explicacion"></p>
+            </div>
+            <div
+              class="scores-example"
+              id="puntuaciones-ejemplo"
+              aria-label="Puntuaciones reales de un ejemplo"
+            ></div>
+            <div class="diagram-controls" data-no-swipe>
+              <label for="profundidad">Separación de capas</label
+              ><input
+                id="profundidad"
+                type="range"
+                min="15"
+                max="85"
+                value="48"
+              /><button class="text-button" id="repetir-clasificacion">
+                Repetir explicación
+              </button>
+            </div>
+          </div>
+          <figure class="neural-figure reveal">
+            <div class="neural-scene">
+              <div class="neural-camera" id="capas-red">
+                <div
+                  class="neural-plane input-plane"
+                  data-plane="0"
+                  style="--i: 0"
+                >
+                  <div class="input-image"></div>
+                  <span>RGB · 224 × 224</span>
+                </div>
+                <div
+                  class="neural-plane feature-plane"
+                  data-plane="1"
+                  style="--i: 1"
+                >
+                  <div class="feature-lines"></div>
+                  <span>Bordes y texturas</span>
+                </div>
+                <div
+                  class="neural-plane pattern-plane"
+                  data-plane="2"
+                  style="--i: 2"
+                >
+                  <div class="pattern-cells"></div>
+                  <span>Patrones combinados</span>
+                </div>
+                <div
+                  class="neural-plane output-plane"
+                  data-plane="3"
+                  style="--i: 3"
+                >
+                  <div class="five-outputs">
+                    <i></i><i></i><i></i><i></i><i></i>
+                  </div>
+                  <span>Cinco salidas</span>
+                </div>
+              </div>
+            </div>
+            <figcaption>
+              Etapas agrupadas de forma conceptual. Las superficies no son mapas
+              de activación reales.
+            </figcaption>
+          </figure>
+        </div>
+        <p class="source">
+          Ejemplo del conjunto de prueba: OjoRosado. Las puntuaciones de salida
+          no son probabilidades clínicas.
+        </p>
+      </section>
+
+      <section
+        class="slide"
+        id="red-detectora"
+        data-title="Cómo localiza la red"
+        data-notes="YOLO11n recibe una entrada RGB de 640x640. Su salida exportada tiene forma [1,5,8400]: cuatro coordenadas (centro x, centro y, ancho y alto) más una puntuación de lesión por posición. Las cajas se filtran por confianza 0.25 y se fusionan con NMS IoU 0.45. El plano muestra una caja real de validación para explicar posición y tamaño; la rejilla es un sistema de coordenadas, no una afirmación de que YOLO explore secuencialmente cada cuadrado. El esquema 3D es ilustrativo del proceso."
+      >
+        <div class="split detector-mechanism">
+          <div>
+            <p class="eyebrow reveal">04 / LOCALIZACIÓN</p>
+            <h2 class="reveal">Cómo sabe<br />dónde marcar</h2>
+            <p class="lead reveal">
+              YOLO11n predice la posición y el tamaño de las regiones que
+              reconoce como lesiones.
+            </p>
+            <div
+              class="detector-stages reveal"
+              data-no-swipe
+              role="group"
+              aria-label="Pasos de la detección"
+            >
+              <button data-detect-step="0" aria-pressed="true">1. Imagen</button
+              ><button data-detect-step="1" aria-pressed="false">
+                2. Coordenadas</button
+              ><button data-detect-step="2" aria-pressed="false">
+                3. Filtrado
+              </button>
+            </div>
+            <p class="detect-explanation reveal" id="detector-explicacion"></p>
+            <div class="coordinate-readout reveal" id="coordenadas-caja"></div>
+            <p class="subtle reveal">
+              Una caja delimita una región; no dibuja el contorno exacto de cada
+              bulto.
+            </p>
+          </div>
+          <figure class="coordinate-figure reveal">
+            <div class="coordinate-scene">
+              <div class="coordinate-plane" id="plano-deteccion">
+                <div id="diagrama-coordenadas"></div>
+              </div>
+            </div>
+            <figcaption>
+              Plano de la imagen · Coordenadas de una predicción real de
+              validación.
+            </figcaption>
+          </figure>
+        </div>
+        <p class="source">
+          Salida: posiciones y puntuaciones · Confianza ≥ 0,25 · NMS IoU 0,45 ·
+          La red puede omitir lesiones y generar falsas cajas.
         </p>
       </section>
 
@@ -148,8 +348,8 @@
         data-title="División de datos"
         data-notes="La proporción objetivo fue aproximadamente 70/15/15 con semilla 42. Se mantuvieron juntas las copias y variantes visuales detectables. El clasificador usa 1924/413/413 imágenes; el detector 86/16/23. Las proporciones del detector no son exactas porque se respetaron grupos. La agrupación visual no certifica independencia por animal o finca. Se utilizó hold-out; no k-fold. Fuentes: manifiestos del experimento 001 y bovino/data.py."
       >
-        <p class="eyebrow reveal">03 / LOS DATOS</p>
-      <h2 class="reveal">División de los datos</h2>
+        <p class="eyebrow reveal">05 / LOS DATOS</p>
+        <h2 class="reveal">División de los datos</h2>
         <div class="data-block reveal">
           <div class="data-heading">
             <h3>Clasificador</h3>
@@ -195,7 +395,7 @@
       >
         <div class="split">
           <div>
-            <p class="eyebrow reveal">04 / PREPROCESAMIENTO</p>
+            <p class="eyebrow reveal">06 / PREPROCESAMIENTO</p>
             <h2 class="reveal">La misma entrada<br />en Python y Android</h2>
             <p class="lead reveal">
               El tamaño, el orden RGB y la escala deben coincidir durante el
@@ -228,7 +428,7 @@
         data-title="Forward y backpropagation"
         data-notes="La transferencia de aprendizaje no elimina el entrenamiento propio. Forward calcula las predicciones; CrossEntropyLoss compara con las etiquetas; backward obtiene gradientes; AdamW modifica los pesos. La animación es un esquema explicativo, no una simulación de un lote real. Los registros de gradientes y cambios de pesos se guardaron en cada época. Fuente: learning_step en bovino/train_classifier.py y detector_evidence.py."
       >
-        <p class="eyebrow reveal">05 / CÓMO APRENDE</p>
+        <p class="eyebrow reveal">07 / CÓMO APRENDE</p>
         <h2 class="reveal">Forward y backpropagation</h2>
         <div class="learning-layout">
           <div class="learning-steps reveal" aria-label="Pasos del aprendizaje">
@@ -276,7 +476,7 @@
         data-title="Regularización y lotes"
         data-notes="El clasificador se entrenó con lotes de 32; el detector con lotes de 16 a mayor resolución. Un batch es un grupo de imágenes antes de actualizar parámetros. Se utilizó AdamW con weight decay 0.0001 y 0.0005, respectivamente. Dropout 0.2 se aplica al clasificador; no se afirma que YOLO use ese mismo dropout. La entropía cruzada de entrenamiento se ponderó por clase y la de validación no; sus pérdidas no son directamente idénticas. Fuentes: configs/training.json; Loshchilov y Hutter, 2019; Srivastava et al., 2014."
       >
-        <p class="eyebrow reveal">06 / CONTROL DEL APRENDIZAJE</p>
+        <p class="eyebrow reveal">08 / CONTROL DEL APRENDIZAJE</p>
         <h2 class="reveal">Regularización y tamaño del lote</h2>
         <div class="parameter-grid">
           <div class="batch-stat reveal">
@@ -318,8 +518,8 @@
       >
         <div class="split chart-split">
           <div>
-            <p class="eyebrow reveal">07 / PARADA TEMPRANA</p>
-          <h2 class="reveal">Parada<br />temprana</h2>
+            <p class="eyebrow reveal">09 / PARADA TEMPRANA</p>
+            <h2 class="reveal">Parada<br />temprana</h2>
             <p class="lead reveal">
               Se conservan los mejores pesos, aunque el entrenamiento continúe
               algunas épocas.
@@ -340,6 +540,19 @@
               id="curva-validacion"
               aria-label="Pérdida de validación del clasificador por época"
             ></div>
+            <div class="curve-controls" data-no-swipe>
+              <label for="epoca-curva">Explorar época</label
+              ><input
+                id="epoca-curva"
+                type="range"
+                min="1"
+                max="21"
+                value="13"
+              /><button id="mejor-epoca" class="text-button">
+                Mejor época
+              </button>
+            </div>
+            <p id="detalle-curva" aria-live="polite"></p>
             <figcaption>Clasificador / pérdida de validación real</figcaption>
           </figure>
         </div>
@@ -353,11 +566,11 @@
         class="slide"
         id="clasificador"
         data-title="Resultados del clasificador"
-        data-notes="La exactitud es 377 aciertos sobre 413 imágenes, 91.283%. F1 macro 0.89584. La matriz usa etiquetas internas, no diagnósticos certificados. El peor F1 es PielConLSD, 0.7273. Quince imágenes etiquetadas como piel sana se predijeron como LSD y siete LSD como piel sana. La matriz es una figura real de la evaluación del proyecto. Fuente: classifier-test/evaluation.json."
+        data-notes="La exactitud es 377 aciertos sobre 413 imágenes, 91.283%. F1 macro 0.89584. La matriz usa etiquetas internas, no diagnósticos certificados. El peor F1 es PielConLSD, 0.7273. Quince imágenes etiquetadas como piel sana se predijeron como LSD y siete LSD como piel sana. La matriz utiliza elementos HTML interactivos y los conteos de la evaluación real. Fuente: classifier-test/evaluation.json."
       >
         <div class="split">
           <div>
-            <p class="eyebrow reveal">08 / CLASIFICACIÓN</p>
+            <p class="eyebrow reveal">10 / CLASIFICACIÓN</p>
             <h2 class="reveal">Resultados<br />en prueba</h2>
             <p class="big-stat reveal">
               <span data-number="91.28">91,28</span><small>%</small>
@@ -368,11 +581,20 @@
               internas.
             </p>
           </div>
-          <figure class="reveal chart-paper matrix">
-            <img
-              src="assets/matriz.png"
-              alt="Matriz de confusión de cinco clases, con 377 aciertos y 36 errores"
-            />
+          <figure class="reveal matrix-live">
+            <div class="matrix-toolbar" data-no-swipe>
+              <span>Predicción →</span>
+              <div role="group" aria-label="Unidades de la matriz">
+                <button id="matriz-conteos" aria-pressed="true">Fotos</button
+                ><button id="matriz-porcentajes" aria-pressed="false">
+                  % por fila
+                </button>
+              </div>
+            </div>
+            <div id="matriz-interactiva"></div>
+            <p id="detalle-matriz" aria-live="polite">
+              Selecciona una celda para explorar los aciertos y errores.
+            </p>
             <figcaption>
               Filas: etiqueta de referencia · Columnas: predicción
             </figcaption>
@@ -390,32 +612,30 @@
         data-title="Resultados del detector"
         data-notes="El detector original se evaluó sobre 23 fotografías con 299 cajas anotadas. mAP50 0.0652586; mAP50:95 0.0177466; precisión 0.110289; recall 0.200669. No llamar a mAP exactitud ni prometer localización de todos los bultos. Los resultados de clasificación y detección no deben combinarse en una única cifra. Fuente: detector-final-test/evaluation.json."
       >
-        <p class="eyebrow reveal">09 / DETECCIÓN DE LESIONES</p>
+        <p class="eyebrow reveal">11 / DETECCIÓN DE LESIONES</p>
         <h2 class="reveal">Localización en prueba</h2>
-        <div class="detection-metrics">
+        <div class="detector-results-layout">
           <div class="reveal">
-            <span class="technical">mAP@0,50</span>
-            <p class="big-stat">
-              <span data-number="6.53">6,53</span><small>%</small>
-            </p>
+            <div
+              id="grafico-metricas-detector"
+              aria-label="Métricas de detección en escala de 0 a 100 por ciento"
+            ></div>
           </div>
-          <div class="reveal">
-            <span class="technical">mAP@0,50:0,95</span>
-            <p class="big-stat">
-              <span data-number="1.77">1,77</span><small>%</small>
+          <div class="metric-context reveal">
+            <p class="lead">23 fotografías de prueba</p>
+            <p>299 cajas anotadas</p>
+            <p class="subtle">
+              mAP mide la calidad de la detección y el ajuste de las cajas. No
+              equivale a la exactitud del clasificador.
             </p>
           </div>
         </div>
-        <p class="lead reveal">
-          23 fotografías de prueba · 299 cajas anotadas.
-        </p>
         <p class="callout reveal">
           El detector todavía omite lesiones y produce falsas cajas. Requiere
           mejores datos y anotaciones.
         </p>
         <p class="source">
-          mAP mide detección y ajuste de cajas. No equivale a la exactitud de
-          clasificación.
+          Fuente: evaluación guardada de YOLO11n en el conjunto de prueba.
         </p>
       </section>
 
@@ -427,7 +647,7 @@
       >
         <div class="split localization-split">
           <div>
-            <p class="eyebrow reveal">10 / VERSIÓN 0.1.2</p>
+            <p class="eyebrow reveal">12 / VERSIÓN 0.1.2</p>
             <h2 class="reveal">Más detalle<br />por zonas</h2>
             <p class="lead reveal">
               La foto completa y cuatro recortes solapados se analizan con el
@@ -478,88 +698,45 @@
       <section
         class="slide"
         id="android"
-        data-title="La aplicación Android"
-        data-notes="La versión 0.1.2 muestra solo las cinco categorías y las cajas predichas. No presenta porcentajes, conteos ni resultado incierto. La predicción de otra zona se trata como imagen no válida. La categoría proviene del argmax del clasificador y no cambia por ausencia de cajas. Modelos locales FP32 en LiteRT; Android 8 o superior y bibliotecas ARM32/ARM64/x86_64. El APK verificado no contiene permiso INTERNET. No se afirma una prueba física completada ni una latencia medida. Fuentes: código Kotlin y android-artifact.json."
+        data-title="Entrenamiento e inferencia"
+        data-notes="Distinguir entrenamiento e inferencia. Colab con Tesla T4 ejecutó forward, cálculo de pérdida, backward y optimización. Los pesos se exportaron a LiteRT FP32. Android ejecuta la inferencia con esos pesos en CPU, sin servidor. No se entrena la red ni se ejecuta backpropagation en el celular. Se verificó la presencia de modelos y la ausencia de permiso INTERNET en el APK; esto no es una medición de latencia en un teléfono físico."
       >
-        <p class="eyebrow reveal">11 / INFERENCIA LOCAL</p>
-        <h2 class="reveal">Android sin conexión</h2>
-        <div class="offline-layout">
-          <div class="offline-word reveal">OFF<br /><em>LINE.</em></div>
-          <div class="editorial-list">
-            <article class="reveal">
-              <span class="number">01</span>
-              <div>
-                <h3>Fotografía</h3>
-                <p>Cámara o galería. Modo Ojos o Piel.</p>
-              </div>
-            </article>
-            <article class="reveal">
-              <span class="number">02</span>
-              <div>
-                <h3>Modelos en el APK</h3>
-                <p>MobileNet y YOLO ejecutan la inferencia con LiteRT.</p>
-              </div>
-            </article>
-            <article class="reveal">
-              <span class="number">03</span>
-              <div>
-                <h3>Categoría y cajas</h3>
-                <p>
-                  Piel con LSD, piel sana, imagen no válida, ojo sano u ojo
-                  rosado.
-                </p>
-              </div>
-            </article>
-          </div>
-        </div>
-        <p class="source">
-          Android 8 o superior · ARM de 32 y 64 bits · Sin permiso INTERNET en
-          el APK verificado.
-        </p>
-      </section>
-
-      <section
-        class="slide"
-        id="codigo"
-        data-title="Organización del código"
-        data-notes="Los archivos principales separan datos, arquitectura, entrenamiento, detector y ejecución móvil. Se conservaron historiales y evidencias de gradientes. Pasaron 29 pruebas Python y 8 Android/JVM, más comprobaciones de firma, ABI y modelos en el APK. Las pruebas unitarias no son una prueba física del teléfono. El repositorio contiene los archivos necesarios y excluye entornos, cachés, claves y datasets originales."
-      >
-        <div class="split">
-          <div>
-            <p class="eyebrow reveal">12 / PROYECTO REPRODUCIBLE</p>
-            <h2 class="reveal">Código organizado<br />y evidencias</h2>
-            <p class="lead reveal">
-              Funciones pequeñas para leer datos, aprender, evaluar y ejecutar
-              los modelos.
+        <p class="eyebrow reveal">13 / DEL ENTRENAMIENTO AL CELULAR</p>
+        <h2 class="reveal">Aprender y usar lo aprendido</h2>
+        <div class="deployment-columns">
+          <article class="reveal">
+            <span class="technical">PYTHON · COLAB · GPU T4</span>
+            <h3>Entrenamiento</h3>
+            <p>
+              Las imágenes y sus etiquetas permiten calcular el error y
+              modificar los pesos.
             </p>
-            <div class="test-line reveal">
-              <b>29</b> pruebas Python <span>+</span> <b>8</b> pruebas
-              Android/JVM
+            <div class="deployment-flow">
+              Forward <span>→</span> Error <span>→</span> Backward
             </div>
+          </article>
+          <div class="weights-bridge reveal">
+            <div class="weights-file">.tflite</div>
+            <span>Pesos aprendidos</span>
           </div>
-          <div class="file-map reveal">
-            <p><code>bovino/models.py</code><span>Red y normalización</span></p>
+          <article class="reveal">
+            <span class="technical">KOTLIN · LITERT · ANDROID</span>
+            <h3>Inferencia</h3>
             <p>
-              <code>bovino/train_classifier.py</code
-              ><span>Forward, backward y early stopping</span>
+              El celular procesa fotografías nuevas con los pesos ya guardados.
             </p>
-            <p>
-              <code>bovino/train_detector.py</code
-              ><span>Entrenamiento de YOLO</span>
-            </p>
-            <p>
-              <code>bovino/evaluate.py</code
-              ><span>Métricas y matriz de confusión</span>
-            </p>
-            <p>
-              <code>android/app/src/main/</code
-              ><span>Aplicación y localización por zonas</span>
-            </p>
-          </div>
+            <div class="deployment-flow">
+              Foto <span>→</span> Modelos <span>→</span> Resultado
+            </div>
+          </article>
         </div>
+        <p class="callout reveal">
+          La aplicación utiliza los modelos locales. El teléfono no vuelve a
+          entrenar la red.
+        </p>
         <p class="source">
-          Pesos entrenados, configuraciones, curvas y registros de evaluación
-          del experimento 001.
+          Android 8 o superior · Modelos FP32 integrados · Sin permiso INTERNET
+          en el APK verificado.
         </p>
       </section>
 
@@ -569,7 +746,7 @@
         data-title="Conclusiones"
         data-notes="Cerrar distinguiendo integración funcional y calidad predictiva. Sí se entrenaron redes propias mediante transferencia, sí se ejecutó forward/backward, sí se exportaron e integraron pesos locales. El clasificador obtuvo 91.28% interno y el detector necesita mejorar. Próximo trabajo: datos con identificación animal y revisión veterinaria, anotación exhaustiva, evaluación externa y pruebas de dispositivo. No se ejecutó k-fold ni validación clínica."
       >
-        <p class="eyebrow reveal">13 / CONCLUSIONES</p>
+        <p class="eyebrow reveal">14 / CONCLUSIONES</p>
         <h2 class="reveal">Conclusiones<br />del proyecto</h2>
         <p class="lead reveal">
           El proyecto conecta datos, entrenamiento propio y una aplicación móvil
@@ -616,7 +793,7 @@
         ← <span>Anterior</span>
       </button>
       <div class="slide-status">
-        <span id="contador" aria-live="polite">01 / 14</span
+        <span id="contador" aria-live="polite">01 / 15</span
         ><span id="titulo-actual">Mirada Bovina</span>
       </div>
       <div class="aux-controls">

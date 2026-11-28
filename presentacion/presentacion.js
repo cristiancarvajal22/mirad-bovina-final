@@ -32,6 +32,9 @@ function goTo(index) {
   slide.scrollTop = 0;
   animateNumbers(slide);
   if (slide.id === "aprendizaje") showTrainingStep(0);
+  document.dispatchEvent(
+    new CustomEvent("slidechange", { detail: { id: slide.id } }),
+  );
 }
 
 function goToHash() {

@@ -10,6 +10,17 @@
     "declared_license": "CC BY 4.0",
     "use": "Fotografia real de validacion; cajas predichas por el detector entrenado."
   },
-  "matrix": "Figura propia derivada de classifier-test/evaluation.json",
-  "font": "Manrope, SIL Open Font License 1.1; texto de licencia en OFL.txt"
+  "matrix": "Matriz interactiva en HTML y graficos SVG, derivados de las evaluaciones y el historial del experimento 001.",
+  "font": "Manrope, SIL Open Font License 1.1; texto de licencia en OFL.txt",
+  "ejemplo_clasificacion": {
+    "file": "ejemplo-ojo.jpg",
+    "source": "Conjunto de clasificacion aportado para el proyecto; OjoRosado-samples.zip, 321.jpg",
+    "id": "00788174c2dba8390187",
+    "split": "test",
+    "original_label": "OjoRosado",
+    "predicted_label": "OjoRosado",
+    "prepared_sha256": "c312f6786b2e6ae3946105345ae4ba92bb3212eebb4a82996225a18de47d0cfd",
+    "note": "Etiqueta original sin confirmacion veterinaria; ejemplo de la evaluacion interna."
+  },
+  "diagrams": "Superficies CSS 3D y plano SVG conceptuales. No representan mapas de activacion extraidos del modelo."
 }

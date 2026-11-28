@@ -20,11 +20,13 @@ def data_uri(path):
 
 
 text = (SOURCE / "index.html").read_text(encoding="utf-8")
-css = (SOURCE / "estilos.css").read_text(encoding="utf-8")
-css = css.replace("assets/Manrope.ttf", data_uri(SOURCE / "assets/Manrope.ttf"))
-text = re.sub(r'<link\b(?=[^>]*href="estilos\.css")[^>]*>', lambda _: "<style>" + css + "</style>", text)
+for name in ["estilos.css", "mejoras.css"]:
+    css = (SOURCE / name).read_text(encoding="utf-8")
+    for asset in ["Manrope.ttf", "ejemplo-ojo.jpg"]:
+        css = css.replace("assets/" + asset, data_uri(SOURCE / "assets" / asset))
+    text = re.sub(r'<link\b(?=[^>]*href="' + re.escape(name) + r'")[^>]*>', lambda _: "<style>" + css + "</style>", text)
 scripts = []
-for name in ["datos.js", "presentacion.js"]:
+for name in ["datos.js", "presentacion.js", "mejoras.js"]:
     text = re.sub(r'<script\b(?=[^>]*src="' + re.escape(name) + r'")[^>]*>\s*</script>', "", text)
     scripts.append((SOURCE / name).read_text(encoding="utf-8"))
 for name in ["portada.png", "matriz.png", "localizacion.jpg"]:

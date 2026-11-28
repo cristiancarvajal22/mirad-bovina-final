@@ -7,7 +7,7 @@ Clasifica fotografías en **Piel con LSD**, **Piel sana**, **Imagen no válida**
 ## Documentos y entrega
 
 - [Informe PDF](informe/Informe_Mirada_Bovina.pdf).
-- [Presentación HTML](presentacion/index.html): descarga el repositorio y abre este archivo en Chrome o Edge. Incluye 14 diapositivas, transiciones, animación del aprendizaje, notas para exponer y comparación interactiva de detecciones. Funciona sin internet.
+- [Presentación HTML](presentacion/index.html): descarga el repositorio y abre este archivo en Chrome o Edge. Incluye 15 diapositivas, una introducción a la aplicación, explicaciones separadas de clasificación y localización, diagramas en CSS 3D y gráficos nativos interactivos. Funciona sin internet e incluye notas para exponer.
 - El APK de la versión 0.1.2 se distribuye en la sección **Releases** del repositorio.
 
 En la presentación puedes usar las flechas del teclado, Inicio y Fin. **F** amplía la pantalla y **N** muestra las notas. El índice permite saltar a cualquier diapositiva. Las animaciones respetan la preferencia del sistema de reducir movimiento.
