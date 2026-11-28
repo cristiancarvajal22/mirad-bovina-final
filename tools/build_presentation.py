@@ -8,6 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "presentacion"
 OUT = ROOT / "output/presentacion/Presentacion_Mirada_Bovina.html"
 OUT.parent.mkdir(parents=True, exist_ok=True)
+PDF = ROOT / "output/pdf/Informe_Mirada_Bovina.pdf"
+if not PDF.exists():
+    PDF = ROOT / "informe/Informe_Mirada_Bovina.pdf"
 
 
 def data_uri(path):
@@ -29,7 +32,7 @@ for name in ["portada.png", "matriz.png", "localizacion.jpg"]:
 text = text.replace('href="assets/creditos.json"',
                     'download="creditos.json" href="' + data_uri(SOURCE / "assets/creditos.json") + '"')
 text = text.replace('href="../informe/Informe_Mirada_Bovina.pdf"',
-                    'download="Informe_Mirada_Bovina.pdf" href="' + data_uri(ROOT / "output/pdf/Informe_Mirada_Bovina.pdf") + '"')
+                    'download="Informe_Mirada_Bovina.pdf" href="' + data_uri(PDF) + '"')
 text = text.replace("Abrir informe PDF", "Descargar informe PDF")
 license_text = (SOURCE / "assets/OFL.txt").read_text(encoding="utf-8")
 bundle = '<script type="text/plain" id="licencia-manrope">' + license_text + '</script>'

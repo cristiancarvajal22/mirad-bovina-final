@@ -69,6 +69,18 @@ python -m unittest discover -s tests -v
 
 En la entrega pasaron 29 pruebas de Python y 8 de Android/JVM. Las evidencias se incluyen en `resultados/verificacion/`.
 
+## Regenerar los documentos
+
+En Windows, con Times New Roman instalado, puedes reconstruir el informe a partir de los resultados incluidos:
+
+```powershell
+pip install -r requirements-informe.txt
+python tools/report/create_report.py
+python tools/build_presentation.py
+```
+
+El PDF se escribe en `output/pdf/` y el HTML autónomo en `output/presentacion/`. La presentación fuente de `presentacion/` se puede abrir directamente sin instalar paquetes. El generador HTML también puede integrar el PDF existente de `informe/`.
+
 ## Fuentes y recursos
 
 Consulta `THIRD_PARTY.md` y los créditos de la presentación. La fotografía de lesiones procede de LSD Nodule Detection v1 (Roboflow Universe; licencia declarada CC BY 4.0). La portada de la presentación es ilustrativa y fue generada para el proyecto; no se utilizó para entrenar. Manrope se incluye con su licencia SIL Open Font License. Los componentes externos mantienen sus propias licencias.

@@ -75,7 +75,7 @@ android/local.properties
 android/**/build/
 """, encoding="utf-8")
 
-versions = [f"{package}=={importlib.metadata.version(package)}" for package in ["reportlab", "PyMuPDF"]]
+versions = [f"{package}=={importlib.metadata.version(package)}" for package in ["reportlab", "PyMuPDF", "numpy", "matplotlib", "Pillow"]]
 (DEST / "requirements-informe.txt").write_text("\n".join(versions) + "\n", encoding="utf-8")
 
 readme = """# Mirada Bovina Final
@@ -148,6 +148,18 @@ python -m unittest discover -s tests -v
 ```
 
 En la entrega pasaron 29 pruebas de Python y 8 de Android/JVM. Las evidencias se incluyen en `resultados/verificacion/`.
+
+## Regenerar los documentos
+
+En Windows, con Times New Roman instalado, puedes reconstruir el informe a partir de los resultados incluidos:
+
+```powershell
+pip install -r requirements-informe.txt
+python tools/report/create_report.py
+python tools/build_presentation.py
+```
+
+El PDF se escribe en `output/pdf/` y el HTML autónomo en `output/presentacion/`. La presentación fuente de `presentacion/` se puede abrir directamente sin instalar paquetes. El generador HTML también puede integrar el PDF existente de `informe/`.
 
 ## Fuentes y recursos
 
